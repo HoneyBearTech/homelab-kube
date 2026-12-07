@@ -43,7 +43,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: bazarr
-          image: lscr.io/linuxserver/bazarr:version-v1.6.2@sha256:7ef0e58216900dbce30b123e0eb65f5cb30e36f126de9474acdd2022fb069c54
+          image: lscr.io/linuxserver/bazarr:version-v1.6.2@sha256:77e30b8d0b2c2c5e23b011bb14b37ca590f17627bf2f0b4852323a3e6acd3ec6
           env:
             - {name: PUID, value: "1000"}
             - {name: PGID, value: "1000"}
