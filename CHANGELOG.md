@@ -23,6 +23,9 @@ All notable changes to homelab-kube are documented here. The format follows
 
 ### Changed
 
+- Renovate may open its weekly updates during the whole of Monday instead of only before 06:00
+  America/Chicago, a window its runs could miss. New major versions of the charts and images no longer merge
+  by themselves: Renovate opens the pull request and the maintainer merges it.
 - Renovate merges its pull requests once every required check has passed, after a three-day wait for new
   versions; Longhorn and Argo CD stay manual.
 - The *arr claims are also `Prune=false`, so removing their files from git can't prune them.

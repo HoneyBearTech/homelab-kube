@@ -36,16 +36,20 @@ To update the Python tools: `uv pip compile --generate-hashes --universal requir
 
 - **Renovate** ([`renovate.json`](../renovate.json), run by the Mend Renovate GitHub App) proposes updates for Argo CD
   charts in `apps/` and `bootstrap/`, Kubernetes images in `manifests/`, Python requirements, and GitHub Actions.
-  It checks before 6am on Monday in America/Chicago, groups minor and patch updates, and keeps major updates separate.
+  It checks all day on Monday in America/Chicago (it runs only every few hours, so a shorter window can pass without a
+  run), groups minor and patch updates, and keeps major updates separate.
   Renovate opens pull requests and a dependency dashboard issue.
-- **Renovate merges its updates once every required check has passed**, majors and image rebuilds included: it turns
+- **Renovate merges its updates once every required check has passed**, image rebuilds included: it turns
   on GitHub's auto-merge for its pull requests, which are squash-merged when the manifest policy check, schema
   validation, CodeQL and dependency review have passed. Nothing skips a check, and a failing update stays open for
   the maintainer. The checks read the manifests; none of them runs the cluster.
 - **A new version waits three days after its release** (`minimumReleaseAge`), so a release that is pulled or fixed
   within days doesn't reach the cluster. Fixes for vulnerability alerts and image rebuilds (a new digest under the
   same tag) skip the wait. A version from a registry that reports no release date isn't held back either.
-- **Longhorn and Argo CD are the exception and are merged by hand**: Longhorn must move one minor version at a time,
+- **A new major version of a chart or an image in `manifests/` waits for the maintainer**: Renovate opens its pull
+  request and never merges it, because it can migrate data one way. Majors of the Python tools and the Actions still
+  merge automatically.
+- **Longhorn and Argo CD are always merged by hand**: Longhorn must move one minor version at a time,
   and Argo CD's upgrade notes need reading first. Their pull requests stay open, separate from the minor and patch
   group, and say so; the maintainer reads the release notes first
   ([upgrading.md](upgrading.md#bumping-a-chart)). The rule is in `renovate.json`.

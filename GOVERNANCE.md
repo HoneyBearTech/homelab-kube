@@ -52,7 +52,7 @@ Who can change the code, releases and project settings, as of the date of this f
 | The OpenSSF Best Practices badge entry | the maintainer | GitHub sign-in |
 | Pulling public images from Docker Hub in CI without the anonymous rate limit | the workflow step that logs in (CI) | a Docker Hub access token limited to reading public repositories |
 | Security advisories and private vulnerability reports | the maintainer | GitHub |
-| Automated changes | Renovate (pull requests only, through its GitHub App, with read and write access to this repository's contents and pull requests); Renovate turns on auto-merge for its patch, minor and major updates, which GitHub merges only after every required check passes, except Longhorn and Argo CD, which the maintainer merges by hand | GitHub, short-lived `GITHUB_TOKEN` |
+| Automated changes | Renovate (pull requests only, through its GitHub App, with read and write access to this repository's contents and pull requests); Renovate turns on auto-merge for its updates, which GitHub merges only after every required check passes, except Longhorn, Argo CD and new major versions of the charts and images, which the maintainer merges by hand | GitHub, short-lived `GITHUB_TOKEN` |
 
 There are no other collaborators. Workflows use the per-job `GITHUB_TOKEN`, read-only unless a job asks for
 more, and repository secrets are only available to the workflows that name them, never to pull requests
