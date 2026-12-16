@@ -36,7 +36,7 @@
     "dependencies"
   ],
   "schedule": [
-    "before 6am on monday"
+    "* * * * 1"
   ],
   "prConcurrentLimit": 5,
   "commitBodyTable": true,
@@ -89,6 +89,17 @@
       "prBodyNotes": [
         "Read the upgrade notes before merging: a merge deploys this. Longhorn upgrades one minor version at a time. This update is not merged automatically."
       ]
+    },
+    {
+      "description": "A new major version of an app image can migrate its data one way, and a merge deploys it: Renovate opens the pull request and the maintainer merges it, after reading the release notes and taking a backup.",
+      "matchManagers": [
+        "argocd",
+        "kubernetes"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "automerge": false
     }
   ],
   "timezone": "America/Chicago",
