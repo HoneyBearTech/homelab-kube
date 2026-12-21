@@ -11,7 +11,7 @@ spec:
   source:
     repoURL: https://charts.longhorn.io
     chart: longhorn
-    targetRevision: 1.13.0
+    targetRevision: 1.13.1
     helm:
       valuesObject:
         # Longhorn's documented setting for Argo CD: its pre-upgrade hook job doesn't fit a GitOps sync.
